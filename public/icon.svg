@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#05070d"/>
+  <rect x="1.28" y="1.28" width="61.44" height="61.44" rx="12.88" fill="none" stroke="#FFD401" stroke-opacity=".38" stroke-width="1.408"/>
+  <g transform="translate(8.32 8.32) scale(0.4264745610085547)">
+    <path fill="#FFD401" d="M0 38.78H49.94V49.94H0Z"/>
+    <path fill="#FFD401" d="M0 0H49.94V11.17H0Z"/>
+    <path fill="#FFD401" d="M38.78 5.02H49.94V49.94H38.78Z"/>
+    <path fill="#FFD401" d="M0 99.88H49.94V111.05H0Z"/>
+    <path fill="#FFD401" d="M0 61.11H49.94V72.27H0Z"/>
+    <path fill="#FFD401" d="M38.78 66.13H49.94V111.05H38.78Z"/>
+    <path fill="#FFD401" d="M99.88 61.11H111.05V111.05H99.88Z"/>
+    <path fill="#FFD401" d="M61.11 61.11H72.27V111.05H61.11Z"/>
+    <path fill="#FFD401" d="M66.13 61.11H111.05V72.27H66.13Z"/>
+    <path fill="#FFD401" d="M61.11 0H72.27V49.94H61.11Z"/>
+    <path fill="#FFD401" d="M99.89 0H111.05V49.94H99.89Z"/>
+    <path fill="#FFD401" d="M61.11 38.78H106.03V49.94H61.11Z"/>
+  </g>
+</svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 111.05 111.05" role="img" aria-label="نشان چیدمان">
+  <title>نشان چیدمان</title>
+  <path fill="#FFD401" d="M0 38.78H49.94V49.94H0Z"/>
+  <path fill="#FFD401" d="M0 0H49.94V11.17H0Z"/>
+  <path fill="#FFD401" d="M38.78 5.02H49.94V49.94H38.78Z"/>
+  <path fill="#FFD401" d="M0 99.88H49.94V111.05H0Z"/>
+  <path fill="#FFD401" d="M0 61.11H49.94V72.27H0Z"/>
+  <path fill="#FFD401" d="M38.78 66.13H49.94V111.05H38.78Z"/>
+  <path fill="#FFD401" d="M99.88 61.11H111.05V111.05H99.88Z"/>
+  <path fill="#FFD401" d="M61.11 61.11H72.27V111.05H61.11Z"/>
+  <path fill="#FFD401" d="M66.13 61.11H111.05V72.27H66.13Z"/>
+  <path fill="#FFD401" d="M61.11 0H72.27V49.94H61.11Z"/>
+  <path fill="#FFD401" d="M99.89 0H111.05V49.94H99.89Z"/>
+  <path fill="#FFD401" d="M61.11 38.78H106.03V49.94H61.11Z"/>
+</svg>

@@ -1,0 +1,17 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "chidemanco",
+  "main": "worker-entry.ts",
+  "compatibility_date": "2026-12-09",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "routes": [
+    { "pattern": "chidemanco.ir", "custom_domain": true },
+    { "pattern": "www.chidemanco.ir", "custom_domain": true },
+    { "pattern": "chidemanco.com", "custom_domain": true },
+    { "pattern": "www.chidemanco.com", "custom_domain": true }
+  ]
+}

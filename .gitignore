@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+
+# Next.js / OpenNext / Cloudflare build artifacts
+.next/
+out/
+.open-next/
+.wrangler/
+.vercel/
+*.tsbuildinfo
+next-env.d.ts
+
+# Environment files
+.env
+.env.local
+.env.*.local
+.dev.vars
+
+# Scratch / local tooling
+.imgwork/
+.media-probe.mjs
+.DS_Store
+npm-debug.log*

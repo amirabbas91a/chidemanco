@@ -1,0 +1,293 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-vazir: "Vazirmatn", Tahoma, system-ui, sans-serif;
+    --bg: 5 7 13;
+    --surface: 255 255 255;
+    --gold: 224 170 67;
+    --brand: 51 134 252;
+    --radius: 1.25rem;
+  }
+
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-ink-950 text-white/85 font-sans antialiased;
+    font-feature-settings: "ss01", "ss02";
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    @apply bg-gold-400/30 text-white;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply text-white font-bold tracking-tight;
+    line-height: 1.45;
+  }
+
+  a {
+    @apply transition-colors duration-200;
+  }
+
+  input, textarea, select, button {
+    font-family: inherit;
+  }
+
+  /* اسکرول‌بار سفارشی */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.03);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, rgba(224, 170, 67, 0.55), rgba(51, 134, 252, 0.35));
+    border-radius: 999px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, rgba(224, 170, 67, 0.85), rgba(51, 134, 252, 0.55));
+    background-clip: padding-box;
+  }
+}
+
+@layer components {
+  /* ============ هسته Liquid Glass بهینه‌شده (بدون افت فریم GPU) ============ */
+  .glass {
+    @apply relative border border-white/10 bg-[#0d1424]/80 shadow-glass;
+    background-image: linear-gradient(
+      140deg,
+      rgba(255, 255, 255, 0.09) 0%,
+      rgba(255, 255, 255, 0.025) 38%,
+      rgba(255, 255, 255, 0.05) 100%
+    );
+  }
+
+  .glass-strong {
+    @apply relative border border-white/15 bg-[#0c1322]/90 backdrop-blur-md shadow-glass-lg;
+    background-image: linear-gradient(
+      140deg,
+      rgba(255, 255, 255, 0.14) 0%,
+      rgba(255, 255, 255, 0.04) 45%,
+      rgba(255, 255, 255, 0.08) 100%
+    );
+  }
+
+  .glass-soft {
+    @apply border border-white/[0.07] bg-[#0b111f]/75;
+  }
+
+  /* حاشیه درخشان مایع */
+  .glow-border::before {
+    content: "";
+    @apply pointer-events-none absolute inset-0 rounded-[inherit];
+    padding: 1px;
+    background: linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.45),
+      rgba(224, 170, 67, 0.35) 28%,
+      rgba(255, 255, 255, 0.04) 55%,
+      rgba(51, 134, 252, 0.32) 82%,
+      rgba(255, 255, 255, 0.28)
+    );
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0.75;
+    transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .glow-border:hover::before {
+    opacity: 1;
+  }
+
+  /* درخشش نور بالای کارت (Liquid highlight) */
+  .liquid-sheen::after {
+    content: "";
+    @apply pointer-events-none absolute inset-x-0 top-0 h-24 rounded-[inherit] opacity-60;
+    background: radial-gradient(
+      120% 100% at 50% 0%,
+      rgba(255, 255, 255, 0.22) 0%,
+      rgba(255, 255, 255, 0) 70%
+    );
+  }
+
+  /* ============ دکمه‌ها ============ */
+  .btn {
+    @apply relative inline-flex select-none items-center justify-center gap-2 rounded-2xl px-6 py-3
+           text-sm font-semibold transition-all duration-500 ease-luxe
+           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400/60
+           focus-visible:ring-offset-2 focus-visible:ring-offset-ink-950
+           disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-primary {
+    @apply btn text-ink-950 shadow-glow;
+    background-image: linear-gradient(135deg, #f2da9c 0%, #e0aa43 45%, #b47222 100%);
+  }
+  .btn-primary:hover {
+    @apply -translate-y-0.5 brightness-110;
+    box-shadow: 0 0 0 1px rgba(224, 170, 67, 0.5), 0 18px 48px -14px rgba(224, 170, 67, 0.6);
+  }
+
+  .btn-glass {
+    @apply btn glass glow-border overflow-hidden rounded-2xl text-white hover:bg-white/[0.11];
+  }
+  .btn-glass:hover {
+    @apply -translate-y-0.5;
+  }
+
+  .btn-outline {
+    @apply btn border border-white/20 text-white hover:border-gold-400/60 hover:bg-white/[0.06];
+  }
+
+  .btn-ghost {
+    @apply btn text-white/70 hover:bg-white/[0.06] hover:text-white;
+  }
+
+  .btn-sm {
+    @apply px-4 py-2 text-xs rounded-xl;
+  }
+  .btn-lg {
+    @apply px-6 py-3.5 text-[15px] rounded-[1.35rem] sm:px-8 sm:py-4 sm:text-base;
+  }
+
+  /* ============ فرم‌ها ============ */
+  .field {
+    @apply w-full rounded-2xl border border-white/10 bg-[#0d1424]/80 px-4 py-3 text-sm text-white
+           placeholder:text-white/35 transition-colors duration-200
+           focus:border-gold-400/50 focus:bg-[#111a2e] focus:outline-none
+           focus:ring-4 focus:ring-gold-400/10;
+  }
+
+  .field-label {
+    @apply mb-2 block text-xs font-medium text-white/65;
+  }
+
+  .field-error {
+    @apply mt-1.5 flex items-center gap-1 text-[11px] text-rose-300;
+  }
+
+  /* ============ نشان‌ها ============ */
+  .badge {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-white/[0.12] bg-[#0f172a]/80
+           px-3 py-1 text-[11px] font-medium text-white/75;
+  }
+
+  .badge-gold {
+    @apply badge border-gold-400/35 bg-gold-400/[0.14] text-gold-200;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-2 rounded-full border border-white/10 bg-[#0d1424]/80
+           px-4 py-2 text-xs text-white/70 transition-colors duration-200
+           hover:border-gold-400/45 hover:text-white;
+  }
+  .chip-active {
+    @apply border-gold-400/60 bg-gold-400/15 text-gold-100;
+  }
+}
+
+@layer utilities {
+  .container-luxe {
+    @apply mx-auto w-full max-w-[1400px] px-5 sm:px-8 lg:px-12;
+  }
+
+  .text-gradient-gold {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(120deg, #fdf8ec 0%, #e9c169 42%, #b47222 100%);
+  }
+
+  .text-gradient-cool {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(120deg, #ffffff 0%, #bcdeff 50%, #59a9ff 100%);
+  }
+
+  .section-py {
+    @apply py-12 sm:py-16 md:py-28 lg:py-32;
+  }
+
+  .hairline {
+    @apply h-px w-full bg-gradient-to-l from-transparent via-white/15 to-transparent;
+  }
+
+  .mask-fade-b {
+    -webkit-mask-image: linear-gradient(to bottom, #000 65%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 65%, transparent 100%);
+  }
+
+  .noise {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.35'/%3E%3C/svg%3E");
+  }
+
+  .perspective {
+    perspective: 1400px;
+  }
+
+  .preserve-3d {
+    transform-style: preserve-3d;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .rich-content :where(h2) {
+    @apply mb-4 mt-10 text-2xl font-bold text-white;
+  }
+  .rich-content :where(h3) {
+    @apply mb-3 mt-8 text-xl font-bold text-white/95;
+  }
+  .rich-content :where(p) {
+    @apply mb-4 leading-[2.1] text-white/70;
+  }
+  .rich-content :where(ul, ol) {
+    @apply mb-5 space-y-2 pr-6 text-white/70;
+  }
+  .rich-content :where(ul) {
+    @apply list-disc;
+  }
+  .rich-content :where(ol) {
+    @apply list-decimal;
+  }
+  .rich-content :where(a) {
+    @apply text-gold-300 underline decoration-gold-400/40 underline-offset-4 hover:text-gold-200;
+  }
+  .rich-content :where(blockquote) {
+    @apply my-6 rounded-2xl border-r-2 border-gold-400/60 bg-white/[0.04] px-5 py-4 text-white/75;
+  }
+  .rich-content :where(img) {
+    @apply my-6 rounded-3xl border border-white/10;
+  }
+  .rich-content :where(strong) {
+    @apply text-white;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
