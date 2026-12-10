@@ -2,8 +2,8 @@
 // مبلمان اداری چیدمان — Prisma Schema (PostgreSQL)
 // ---------------------------------------------------------------------------
 generator client {
-  provider        = "prisma-client-js"
-  previewFeatures = ["driverAdapters"]
+  provider   = "prisma-client-js"
+  engineType = "client"
 }
 
 datasource db {

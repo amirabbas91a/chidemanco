@@ -13,5 +13,16 @@
     { "pattern": "www.chidemanco.ir", "custom_domain": true },
     { "pattern": "chidemanco.com", "custom_domain": true },
     { "pattern": "www.chidemanco.com", "custom_domain": true }
-  ]
+  ],
+  "observability": {
+    "enabled": true,
+    "logs": {
+      "enabled": true,
+      "head_sampling_rate": 1
+    },
+    "traces": {
+      "enabled": true,
+      "head_sampling_rate": 0.1
+    }
+  }
 }
